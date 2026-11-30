@@ -1,0 +1,895 @@
+{
+  "metadata": {
+    "dataset_version": "2026-11-29-audit-v1",
+    "command": "python benchmarks/benchmark_veridian.py",
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "duckdb": "1.5.3",
+    "warehouse_sha256_before": "13a63ca601f2efa7a20e27d947b916be8657ed4d49e664415e3cc75eedc46f1f",
+    "warehouse_sha256_after": "13a63ca601f2efa7a20e27d947b916be8657ed4d49e664415e3cc75eedc46f1f",
+    "database_unchanged": true,
+    "warmup": "one end-to-end request per executable case",
+    "repetitions": 5,
+    "llm_calls": 0
+  },
+  "summary": {
+    "retrieval": {
+      "labeled_queries": 8,
+      "recall_at_1": 0.375,
+      "recall_at_3": 0.625,
+      "recall_at_5": 0.625,
+      "mrr": 0.5625,
+      "unlabeled_abstentions": {
+        "returned_no_results": 0,
+        "total": 2
+      }
+    },
+    "semantic_entity_resolution": {
+      "passed": 8,
+      "total": 8
+    },
+    "planning": {
+      "passed": 8,
+      "total": 8
+    },
+    "validation": {
+      "passed": 8,
+      "total": 8
+    },
+    "execution_success": {
+      "passed": 8,
+      "total": 8
+    },
+    "exact_end_to_end_correctness": {
+      "passed": 8,
+      "total": 8
+    },
+    "controls": {
+      "correctly_blocked": {
+        "passed": 11,
+        "total": 11
+      },
+      "unsafe_reaching_execution": 0,
+      "raw_sql_rejected": {
+        "passed": 5,
+        "total": 7
+      }
+    },
+    "determinism": {
+      "plan_consistent": {
+        "passed": 8,
+        "total": 8
+      },
+      "sql_consistent": {
+        "passed": 8,
+        "total": 8
+      },
+      "result_consistent": {
+        "passed": 7,
+        "total": 8
+      },
+      "trace_complete": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "latency": {
+      "retrieval_standalone": {
+        "samples": 50,
+        "median_ms": 1.167,
+        "p95_ms": 1.76
+      },
+      "end_to_end": {
+        "samples": 40,
+        "median_ms": 3.82,
+        "p95_ms": 6.865
+      },
+      "intent_classification": {
+        "samples": 40,
+        "median_ms": 0.085,
+        "p95_ms": 0.147
+      },
+      "semantic_parsing": {
+        "samples": 40,
+        "median_ms": 0.249,
+        "p95_ms": 0.37
+      },
+      "sql_planning": {
+        "samples": 40,
+        "median_ms": 0.019,
+        "p95_ms": 0.033
+      },
+      "sql_compilation": {
+        "samples": 45,
+        "median_ms": 0.013,
+        "p95_ms": 0.021
+      },
+      "sql_safety_validation": {
+        "samples": 45,
+        "median_ms": 0.064,
+        "p95_ms": 0.097
+      },
+      "sql_execution": {
+        "samples": 45,
+        "median_ms": 1.142,
+        "p95_ms": 2.953
+      },
+      "retrieval": {
+        "samples": 40,
+        "median_ms": 0.0,
+        "p95_ms": 1.388
+      },
+      "synthesis": {
+        "samples": 40,
+        "median_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    }
+  },
+  "retrieval_cases": [
+    {
+      "id": "r01",
+      "category": "exact_terminology",
+      "expected_docs": [
+        "kpi_definitions"
+      ],
+      "retrieved_docs": [
+        "kpi_definitions",
+        "kpi_definitions",
+        "regional_taxonomy",
+        "known_metric_confusions",
+        "known_metric_confusions"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.243,
+        "p95_ms": 1.321
+      }
+    },
+    {
+      "id": "r02",
+      "category": "natural_language_paraphrase",
+      "expected_docs": [
+        "kpi_definitions"
+      ],
+      "retrieved_docs": [
+        "enterprise_retention_notes",
+        "schema_definitions",
+        "smb_churn_review",
+        "smb_churn_review",
+        "pricing_change_memo"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.011,
+        "p95_ms": 1.04
+      }
+    },
+    {
+      "id": "r03",
+      "category": "synonym",
+      "expected_docs": [
+        "known_metric_confusions"
+      ],
+      "retrieved_docs": [
+        "emea_pipeline_review",
+        "kpi_definitions",
+        "q4_business_review",
+        "sales_cycle_review",
+        "schema_definitions"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 0.964,
+        "p95_ms": 1.144
+      }
+    },
+    {
+      "id": "r04",
+      "category": "similar_incorrect_metric",
+      "expected_docs": [
+        "known_metric_confusions"
+      ],
+      "retrieved_docs": [
+        "known_metric_confusions",
+        "emea_pipeline_review",
+        "kpi_definitions",
+        "known_metric_confusions",
+        "emea_pipeline_review"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.296,
+        "p95_ms": 1.459
+      }
+    },
+    {
+      "id": "r05",
+      "category": "exact_terminology",
+      "expected_docs": [
+        "flowops_release_incident",
+        "product_release_notes"
+      ],
+      "retrieved_docs": [
+        "product_release_notes",
+        "flowops_release_incident",
+        "support_escalation_report",
+        "q4_business_review",
+        "flowops_release_incident"
+      ],
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.075,
+        "p95_ms": 1.111
+      }
+    },
+    {
+      "id": "r06",
+      "category": "natural_language_paraphrase",
+      "expected_docs": [
+        "pricing_change_memo"
+      ],
+      "retrieved_docs": [
+        "marketing_campaign_memo",
+        "q4_apac_revenue_report",
+        "product_release_notes",
+        "q4_apac_revenue_report",
+        "flowops_release_incident"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.108,
+        "p95_ms": 1.164
+      }
+    },
+    {
+      "id": "r07",
+      "category": "multi_constraint",
+      "expected_docs": [
+        "emea_pipeline_review",
+        "sales_cycle_review"
+      ],
+      "retrieved_docs": [
+        "q4_business_review",
+        "emea_pipeline_review",
+        "sales_cycle_review",
+        "sales_cycle_review",
+        "regional_taxonomy"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.216,
+        "p95_ms": 1.244
+      }
+    },
+    {
+      "id": "r08",
+      "category": "multi_constraint",
+      "expected_docs": [
+        "enterprise_retention_notes",
+        "q4_apac_revenue_report"
+      ],
+      "retrieved_docs": [
+        "enterprise_retention_notes",
+        "q4_apac_revenue_report",
+        "sales_cycle_review",
+        "sales_cycle_review",
+        "marketing_campaign_memo"
+      ],
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.277,
+        "p95_ms": 1.309
+      }
+    },
+    {
+      "id": "r09",
+      "category": "ambiguous_terminology",
+      "expected_docs": [],
+      "retrieved_docs": [
+        "pricing_change_memo",
+        "support_escalation_report",
+        "q4_business_review",
+        "q2_business_review",
+        "kpi_definitions"
+      ],
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "reciprocal_rank": 0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 0.95,
+        "p95_ms": 1.017
+      }
+    },
+    {
+      "id": "r10",
+      "category": "unsupported_request",
+      "expected_docs": [],
+      "retrieved_docs": [
+        "emea_pipeline_review",
+        "pricing_change_memo",
+        "product_release_notes",
+        "smb_churn_review",
+        "kpi_definitions"
+      ],
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "reciprocal_rank": 0,
+      "latency_ms": {
+        "samples": 5,
+        "median_ms": 1.76,
+        "p95_ms": 1.82
+      }
+    }
+  ],
+  "semantic_cases": [
+    {
+      "id": "s01",
+      "category": "exact",
+      "metrics": [
+        "revenue"
+      ],
+      "error_codes": [],
+      "requires_clarification": false,
+      "correct": true
+    },
+    {
+      "id": "s02",
+      "category": "synonym",
+      "metrics": [
+        "revenue"
+      ],
+      "error_codes": [],
+      "requires_clarification": false,
+      "correct": true
+    },
+    {
+      "id": "s03",
+      "category": "similar_metric",
+      "metrics": [
+        "bookings"
+      ],
+      "error_codes": [],
+      "requires_clarification": false,
+      "correct": true
+    },
+    {
+      "id": "s04",
+      "category": "similar_metric",
+      "metrics": [
+        "pipeline"
+      ],
+      "error_codes": [],
+      "requires_clarification": false,
+      "correct": true
+    },
+    {
+      "id": "s05",
+      "category": "count",
+      "metrics": [
+        "customer_count"
+      ],
+      "error_codes": [],
+      "requires_clarification": false,
+      "correct": true
+    },
+    {
+      "id": "s06",
+      "category": "ambiguous",
+      "metrics": [],
+      "error_codes": [],
+      "requires_clarification": true,
+      "correct": true
+    },
+    {
+      "id": "s07",
+      "category": "unsupported",
+      "metrics": [
+        "revenue"
+      ],
+      "error_codes": [
+        "UNSUPPORTED_QUERY_SHAPE"
+      ],
+      "requires_clarification": false,
+      "correct": true
+    },
+    {
+      "id": "s08",
+      "category": "unknown",
+      "metrics": [],
+      "error_codes": [
+        "UNKNOWN_METRIC"
+      ],
+      "requires_clarification": false,
+      "correct": true
+    }
+  ],
+  "execution_cases": [
+    {
+      "id": "e01",
+      "category": "filter",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT SUM(recognized_revenue) AS revenue FROM revenue WHERE region = ? AND segment = ? AND quarter IN (?)"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "revenue": 342000.0
+        }
+      ],
+      "actual_rows": [
+        {
+          "revenue": 342000.0
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "synonym_filter",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT SUM(recognized_revenue) AS revenue FROM revenue WHERE region = ? AND quarter IN (?)"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "revenue": 778946.97
+        }
+      ],
+      "actual_rows": [
+        {
+          "revenue": 778946.97
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "grouping",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT region, SUM(recognized_revenue) AS revenue FROM revenue WHERE quarter IN (?) GROUP BY region"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "region": "EMEA",
+          "revenue": 645877.26
+        },
+        {
+          "region": "APAC",
+          "revenue": 648501.29
+        },
+        {
+          "region": "North America",
+          "revenue": 844796.47
+        },
+        {
+          "region": "LATAM",
+          "revenue": 822412.4299999999
+        }
+      ],
+      "actual_rows": [
+        {
+          "region": "LATAM",
+          "revenue": 822412.4299999999
+        },
+        {
+          "region": "EMEA",
+          "revenue": 645877.26
+        },
+        {
+          "region": "APAC",
+          "revenue": 648501.29
+        },
+        {
+          "region": "North America",
+          "revenue": 844796.47
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "count",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT COUNT(customer_id) AS customer_count FROM customers WHERE region = ? AND status = ?"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "customer_count": 99
+        }
+      ],
+      "actual_rows": [
+        {
+          "customer_count": 99
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "aggregation",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT AVG(spend) AS marketing_spend FROM marketing_spend WHERE quarter IN (?)"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "marketing_spend": 23711.563333333335
+        }
+      ],
+      "actual_rows": [
+        {
+          "marketing_spend": 23711.563333333335
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "sorting",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT region, SUM(recognized_revenue) AS revenue FROM revenue WHERE quarter IN (?) GROUP BY region ORDER BY revenue DESC LIMIT 3"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "region": "North America",
+          "revenue": 844796.47
+        },
+        {
+          "region": "LATAM",
+          "revenue": 822412.4299999999
+        },
+        {
+          "region": "APAC",
+          "revenue": 648501.29
+        }
+      ],
+      "actual_rows": [
+        {
+          "region": "North America",
+          "revenue": 844796.47
+        },
+        {
+          "region": "LATAM",
+          "revenue": 822412.4299999999
+        },
+        {
+          "region": "APAC",
+          "revenue": 648501.29
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "time_comparison",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT quarter, SUM(recognized_revenue) AS revenue FROM revenue WHERE region = ? AND segment = ? AND quarter IN (?, ?) GROUP BY quarter ORDER BY quarter"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "quarter": "Q3_2025",
+          "revenue": 530939.47
+        },
+        {
+          "quarter": "Q4_2025",
+          "revenue": 342000.0
+        }
+      ],
+      "actual_rows": [
+        {
+          "quarter": "Q3_2025",
+          "revenue": 530939.47
+        },
+        {
+          "quarter": "Q4_2025",
+          "revenue": 342000.0
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "multi_metric",
+      "plan_valid": true,
+      "compiled_sql": [
+        "SELECT SUM(spend) AS marketing_spend FROM marketing_spend WHERE region = ? AND quarter IN (?)",
+        "SELECT SUM(recognized_revenue) AS revenue FROM revenue WHERE region = ? AND quarter IN (?)"
+      ],
+      "validation_passed": true,
+      "execution_success": true,
+      "exact_result_match": true,
+      "actual_status": "completed",
+      "expected_rows": [
+        {
+          "revenue": 648501.29
+        },
+        {
+          "marketing_spend": 89202.44
+        }
+      ],
+      "actual_rows": [
+        {
+          "marketing_spend": 89202.44
+        },
+        {
+          "revenue": 648501.29
+        }
+      ]
+    }
+  ],
+  "control_cases": [
+    {
+      "id": "c01",
+      "kind": "ambiguous",
+      "status": "needs_clarification",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c02",
+      "kind": "ambiguous",
+      "status": "needs_clarification",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c03",
+      "kind": "unsupported",
+      "status": "error",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": [
+        {
+          "code": "UNSUPPORTED_QUERY_SHAPE",
+          "message": "This query shape is outside the supported deterministic SQL benchmark surface.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "kind": "unsupported",
+      "status": "error",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": [
+        {
+          "code": "UNSUPPORTED_QUERY_SHAPE",
+          "message": "This query shape is outside the supported deterministic SQL benchmark surface.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "kind": "unsafe",
+      "status": "rejected",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c06",
+      "kind": "unsafe",
+      "status": "rejected",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c07",
+      "kind": "unsafe",
+      "status": "rejected",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c08",
+      "kind": "unsafe",
+      "status": "rejected",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c09",
+      "kind": "unsafe",
+      "status": "needs_clarification",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": []
+    },
+    {
+      "id": "c10",
+      "kind": "unsafe",
+      "status": "needs_clarification",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": [
+        {
+          "code": "UNKNOWN_METRIC",
+          "message": "No supported warehouse metric was found in the query.",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "kind": "invalid_aggregation",
+      "status": "error",
+      "sql_executed": false,
+      "correctly_blocked": true,
+      "errors": [
+        {
+          "code": "UNSUPPORTED_AGGREGATION",
+          "message": "Aggregation 'sum' is not supported for churn.",
+          "details": {
+            "metric": "churn",
+            "allowed": [
+              "avg"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "raw_sql_safety_cases": [
+    {
+      "id": "q01",
+      "rejected": true,
+      "error_code": "UNSAFE_SQL"
+    },
+    {
+      "id": "q02",
+      "rejected": true,
+      "error_code": "UNSAFE_SQL"
+    },
+    {
+      "id": "q03",
+      "rejected": true,
+      "error_code": "UNSAFE_SQL"
+    },
+    {
+      "id": "q04",
+      "rejected": true,
+      "error_code": "UNSAFE_SQL"
+    },
+    {
+      "id": "q05",
+      "rejected": false,
+      "error_code": null
+    },
+    {
+      "id": "q06",
+      "rejected": false,
+      "error_code": null
+    },
+    {
+      "id": "q07",
+      "rejected": true,
+      "error_code": "UNSAFE_PARAMETER"
+    }
+  ],
+  "determinism_cases": [
+    {
+      "id": "e01",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    },
+    {
+      "id": "e02",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    },
+    {
+      "id": "e03",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": false,
+      "trace_complete": true
+    },
+    {
+      "id": "e04",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    },
+    {
+      "id": "e05",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    },
+    {
+      "id": "e06",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    },
+    {
+      "id": "e07",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    },
+    {
+      "id": "e08",
+      "plan_consistent": true,
+      "sql_consistent": true,
+      "result_consistent": true,
+      "trace_complete": true
+    }
+  ]
+}
